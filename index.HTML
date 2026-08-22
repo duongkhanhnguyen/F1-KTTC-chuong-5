@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phần Mềm Kế Toán Chi Phí & Tính Giá Thành Sản Phẩm - Giảng Dạy Kế Toán Tài Chính</title>
+    <style>
+        :root {
+            --bg-light-blue: #e8f4f8;
+            --header-blue: #1e88e5;
+            --card-blue: #d0e8f2;
+            --accent-yellow: #fff9c4;
+            --border-yellow: #fbc02d;
+            --accent-red: #ff5252;
+            --hover-red: #ff1744;
+            --text-dark: #2c3e50;
+            --text-muted: #546e7a;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --radius: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light-blue);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1565c0, var(--header-blue));
+            color: var(--white);
+            padding: 20px 30px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header-title h1 {
+            font-size: 22px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-title p {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .teacher-btn {
+            background-color: var(--accent-red);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(255, 82, 82, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .teacher-btn:hover {
+            background-color: var(--hover-red);
+            transform: translateY(-2px);
+        }
+
+        /* Navigation Tabs */
+        nav {
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-tabs {
+            display: flex;
+            list-style: none;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .nav-item {
+            padding: 16px 22px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-item:hover {
+            color: var(--header-blue);
+            background-color: rgba(30, 136, 229, 0.05);
+        }
+
+        .nav-item.active {
+            color: var(--header-blue);
+            border-bottom: 3px solid var(--header-blue);
+            background-color: rgba(30, 136, 229, 0.08);
+        }
+
+        .nav-item.exam-tab {
+            color: var(--accent-red);
+        }
+
+        .nav-item.exam-tab.active {
+            border-bottom-color: var(--accent-red);
+            background-color: rgba(255, 82, 82, 0.08);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 25px auto;
+            padding: 0 20px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--header-blue);
+        }
+
+        .card.yellow-highlight {
+            background-color: var(--accent-yellow);
+            border-left: 5px solid var(--border-yellow);
+        }
+
+        .card.red-highlight {
+            background-color: #ffebee;
+            border-left: 5px solid var(--accent-red);
+        }
+
+        h2 {
+            color: var(--header-blue);
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            color: #2c3e50;
+            font-size: 16px;
+            margin: 15px 0 10px 0;
+        }
+
+        /* Visual Diagrams & Formula Box */
+        .formula-box {
+            background: linear-gradient(135deg, #fffde7, #fff9c4);
+            border: 2px dashed var(--border-yellow);
+            padding: 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #d84315;
+            margin: 20px 0;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+
+        .formula-eq {
+            font-size: 20px;
+            color: #b71c1c;
+            margin-top: 5px;
+        }
+
+        /* Interactive Process Flow */
+        .process-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .flow-step {
+            flex: 1;
+            min-width: 200px;
+            background: var(--card-blue);
+            padding: 15px;
+            border-radius: var(--radius);
+            text-align: center;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #b3e5fc;
+        }
+
+        .flow-step .step-num {
+            background: var(--header-blue);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px auto;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Accounting T-Accounts */
+        .t-account-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .t-account {
+            background: white;
+            border: 2px solid #90caf9;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .t-header {
+            background: var(--header-blue);
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .t-body {
+            display: flex;
+            min-height: 120px;
+        }
+
+        .t-debit, .t-credit {
+            flex: 1;
+            padding: 10px;
+            font-size: 13px;
+        }
+
+        .t-debit {
+            border-right: 2px solid #90caf9;
+            background-color: #f1f8e9;
+        }
+
+        .t-credit {
+            background-color: #fffde7;
+        }
+
+        /* Practice & Exam Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #e3f2fd;
+            color: #1565c0;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        /* Student Info Form for Exam */
+        .student-info-card {
+            background: var(--accent-yellow);
+            border: 2px solid var(--border-yellow);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--header-blue);
+            box-shadow: 0 0 5px rgba(30, 136, 229, 0.3);
+        }
+
+        /* Exam Questions List */
+        .exam-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            border-left: 4px solid var(--header-blue);
+        }
+
+        .exam-item.answered {
+            border-left-color: #4caf50;
+        }
+
+        .exam-title {
+            font-weight: bold;
+            font-size: 15px;
+            color: #1565c0;
+            margin-bottom: 10px;
+        }
+
+        .exam-input {
+            width: 100%;
+            min-height: 80px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+        }
+
+        .teacher-answer {
+            display: none;
+            background-color: #ffebee;
+            border: 1px dashed var(--accent-red);
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            color: #c62828;
+            font-size: 13.5px;
+        }
+
+        .teacher-mode .teacher-answer {
+            display: block;
+        }
+
+        /* Action Buttons */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--header-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1565c0;
+        }
+
+        .btn-success {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #388e3c;
+        }
+
+        .btn-danger {
+            background-color: var(--accent-red);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: var(--hover-red);
+        }
+
+        /* Modal styling */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .modal h3 {
+            margin-bottom: 15px;
+            color: var(--header-blue);
+        }
+
+        .modal input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        /* Print Style (A4 Optimization) */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            header, nav, .btn-group, .teacher-btn, .no-print {
+                display: none !important;
+            }
+            .container {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .tab-content {
+                display: none !important;
+            }
+            .tab-content#tab-exam {
+                display: block !important;
+            }
+            .card, .student-info-card, .exam-item {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                page-break-inside: avoid;
+            }
+            .exam-input {
+                border: 1px solid #888;
+                min-height: 60px;
+            }
+        }
+    </style>
+
+    <!-- html2pdf.js library for export PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="header-title">
+            <h1>📘 Phần Mềm Hỗ Trợ Giảng Dạy: Kế Toán Chi Phí & Tính Giá Thành</h1>
+            <p>Môn Kế Toán Tài Chính | Thiết Kế Trực Quan - Dễ Hiểu - Tương Tác Cao</p>
+        </div>
+        <button class="teacher-btn" onclick="openTeacherModal()">
+            🔒
+        </button>
+    </header>
+
+    <nav>
+        <ul class="nav-tabs">
+            <li class="nav-item active" onclick="switchTab('theory')">📖 Lý Thuyết Chuyên Sâu</li>
+            <li class="nav-item" onclick="switchTab('accounting')">📊 Hạch Toán Kế Toán</li>
+            <li class="nav-item" onclick="switchTab('examples')">💡 Ví Dụ Minh Hoạ</li>
+            <li class="nav-item" onclick="switchTab('solved-exercises')">📝 Bài Tập Có Lời Giải</li>
+            <li class="nav-item" onclick="switchTab('practice')">🏋️ Bài Tập Luyện Tập</li>
+            <li class="nav-item exam-tab" onclick="switchTab('exam')">🎯 Kiểm Tra (30 Bài)</li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <!-- TAB 1: LÝ THUYẾT CHUYÊN SÂU -->
+        <div id="tab-theory" class="tab-content active">
+            <div class="card yellow-highlight">
+                <h2>1. Bản Chất & Sự Khác Biệt Giữa Chi Phí Và Giá Thành</h2>
+                <p><b>Chi phí sản xuất:</b> Là toàn bộ hao phí lao động sống (tiền lương) và lao động vật hóa (nguyên vật liệu, máy móc) phát sinh trong một thời kỳ (tháng, quý, năm) phục vụ cho quá trình sản xuất.</p>
+                <p><b>Giá thành sản phẩm:</b> Biểu hiện bằng tiền của toàn bộ chi phí sản xuất tính cho một khối lượng sản phẩm/dịch vụ hoàn thành cụ thể.</p>
+            </div>
+
+            <div class="formula-box">
+                📐 CÔNG THỨC TÍNH TỔNG GIÁ THÀNH THỰC TẾ (Z)
+                <div class="formula-eq">
+                    Tổng Z = Chi Phí Dở Dang Đầu Kỳ (D<sub>đk</sub>) + Chi Phí Phát Sinh Trong Kỳ (C<sub>ps</sub>) - Chi Phí Dở Dang Cuối Kỳ (D<sub>ck</sub>)
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>2. Khung Tư Duy 4 Bước Kế Toán Chi Phí & Tính Giá Thành</h2>
+                <div class="process-flow">
+                    <div class="flow-step">
+                        <div class="step-num">1</div>
+                        <b>Tập Hợp Chi Phí</b>
+                        <p style="font-size:12px; margin-top:5px;">Ghi nhận CP NVLTT (621), CP NCTT (622), CP SXC (627) phát sinh.</p>
+                    </div>
+                    <div class="flow-step">
+                        <div class="step-num">2</div>
+                        <b>Phân Bổ & Kết Chuyển</b>
+                        <p style="font-size:12px; margin-top:5px;">Phân bổ CP SXC (627), kết chuyển chi phí hợp lý vào TK 154.</p>
+                    </div>
+                    <div class="flow-step">
+                        <div class="step-num">3</div>
+                        <b>Đánh Giá Dở Dang</b>
+                        <p style="font-size:12px; margin-top:5px;">Kiểm kê & định giá sản phẩm dở dang cuối kỳ (D<sub>ck</sub>).</p>
+                    </div>
+                    <div class="flow-step">
+                        <div class="step-num">4</div>
+                        <b>Tính Giá Thành (Z)</b>
+                        <p style="font-size:12px; margin-top:5px;">Áp dụng phương pháp tính Z, lập Thẻ tính giá thành nhập kho (155).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>3. Các Phương Pháp Đánh Giá Sản Phẩm Dở Dang Cuối Kỳ (D<sub>ck</sub>)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Phương Pháp</th>
+                            <th>Điều Kiện Áp Dụng</th>
+                            <th>Công Thức Đánh Giá</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>1. Theo Chi Phí NVL Trực Tiếp</b></td>
+                            <td>Chi phí NVL chiếm tỷ trọng lớn, bỏ vào 1 lần ngay từ đầu quy trình.</td>
+                            <td><code>D<sub>ck</sub> = [(D<sub>đk</sub> + C<sub>NVL</sub>) / (Q<sub>tp</sub> + Q<sub>đ</sub>)] × Q<sub>đ</sub></code></td>
+                        </tr>
+                        <tr>
+                            <td><b>2. Theo Sản Lượng Tương Đương</b></td>
+                            <td>Quy trình phức tạp, chi phí chế biến phân bổ đều theo độ hoàn thành.</td>
+                            <td><code>D<sub>ck</sub> = D<sub>ck(NVL)</sub> + [(D<sub>đk(CB)</sub> + C<sub>CB</sub>) / (Q<sub>tp</sub> + Q'<sub>đ</sub>)] × Q'<sub>đ</sub></code><br><i>(với Q'<sub>đ</sub> = Q<sub>đ</sub> × % Hoàn thành)</i></td>
+                        </tr>
+                        <tr>
+                            <td><b>3. Theo Mức Độ Hoàn Thành 50%</b></td>
+                            <td>Sản phẩm dở dang nằm rải rác đều trên dây chuyền sản xuất.</td>
+                            <td>Giả định % hoàn thành = 50% để tính chi phí chế biến dở dang.</td>
+                        </tr>
+                        <tr>
+                            <td><b>4. Theo Chi Phí Định Mức / Kế Hoạch</b></td>
+                            <td>Doanh nghiệp có hệ thống định mức chi phí chuẩn xác, tiên tiến.</td>
+                            <td><code>D<sub>ck</sub> = Q<sub>đ</sub> × Định mức chi phí cho SPDD</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card red-highlight">
+                <h2>4. Các Phương Pháp Tính Giá Thành Sản Phẩm Doanh Nghiệp</h2>
+                <ul style="padding-left: 20px;">
+                    <li><b>Phương pháp Trực tiếp (Giản đơn):</b> Áp dụng cho doanh nghiệp sản xuất ít mặt hàng, số lượng lớn (Điện, Nước, Khai khoáng). <code>Z<sub>đơn vị</sub> = Tổng Z / Q<sub>tp</sub></code>.</li>
+                    <li><b>Phương pháp Hệ số:</b> Áp dụng khi cùng một quy trình sản xuất dùng 1 loại NVL tạo ra nhiều loại sản phẩm chính (liên sản phẩm). Quy đổi về sản phẩm chuẩn bằng hệ số.</li>
+                    <li><b>Phương pháp Tỷ lệ:</b> Áp dụng cho nhóm sản phẩm cùng loại nhưng khác quy cách, kích thước.</li>
+                    <li><b>Phương pháp Phức tạp (Nhiều giai đoạn):</b> Phân loại thành Kết chuyển Song song (không tính giá BTP) và Kết chuyển Tuần tự (tính giá BTP qua từng giai đoạn).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TAB 2: HẠCH TOÁN KẾ TOÁN -->
+        <div id="tab-accounting" class="tab-content">
+            <div class="card">
+                <h2>Sơ Đồ Hạch Toán Chi Phí Sản Xuất Và Tính Giá Thành (Kê Khai Thường Xuyên)</h2>
+                <p>Hệ thống Tài khoản sử dụng: <b>TK 621</b> (NVL Trực tiếp), <b>TK 622</b> (Nhân công Trực tiếp), <b>TK 627</b> (Sản xuất chung), <b>TK 154</b> (Chi phí SXKD dở dang), <b>TK 155</b> (Thành phẩm).</p>
+
+                <div class="t-account-grid">
+                    <div class="t-account">
+                        <div class="t-header">TK 621 - CP NVL Trực Tiếp</div>
+                        <div class="t-body">
+                            <div class="t-debit">
+                                <b>(1) Nợ:</b> Giá trị NVL xuất kho dùng trực tiếp chế tạo SP.<br>
+                                <i>(Có TK 152)</i>
+                            </div>
+                            <div class="t-credit">
+                                <b>(2) Có:</b> Kết chuyển CP NVL vượt định mức tính vào giá vốn.<br><i>(Nợ TK 632)</i><br><br>
+                                <b>(3) Có:</b> Cuối kỳ kết chuyển CP NVLTT hợp lý.<br><i>(Nợ TK 154)</i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="t-account">
+                        <div class="t-header">TK 622 - CP Nhân Công Trực Tiếp</div>
+                        <div class="t-body">
+                            <div class="t-debit">
+                                <b>(1) Nợ:</b> Lương và các khoản trích theo lương (BHXH, BHYT, KPCĐ, BHTN) của công nhân trực tiếp.<br>
+                                <i>(Có TK 334, 338)</i>
+                            </div>
+                            <div class="t-credit">
+                                <b>(2) Có:</b> CP Nhân công vượt định mức.<br><i>(Nợ TK 632)</i><br><br>
+                                <b>(3) Có:</b> Cuối kỳ kết chuyển CP NCTT hợp lý vào tính giá thành.<br><i>(Nợ TK 154)</i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="t-account">
+                        <div class="t-header">TK 627 - CP Sản Xuất Chung</div>
+                        <div class="t-body">
+                            <div class="t-debit">
+                                <b>(1) Nợ:</b> Lương quản lý PX, CCDC, Khấu hao TSCĐ, điện nước...<br>
+                                <i>(Có TK 334, 153, 214, 331)</i>
+                            </div>
+                            <div class="t-credit">
+                                <b>(2) Có:</b> CP SXC cố định không phân bổ (công suất hạ).<br><i>(Nợ TK 632)</i><br><br>
+                                <b>(3) Có:</b> Cuối kỳ phân bổ & kết chuyển CP SXC.<br><i>(Nợ TK 154)</i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="t-account" style="grid-column: span 1 / -1;">
+                        <div class="t-header" style="background:#2e7d32;">TK 154 - Chi Phí Sản Xuất Kinh Doanh Dở Dang</div>
+                        <div class="t-body">
+                            <div class="t-debit">
+                                <b>SDĐK:</b> Trị giá SPDD đầu kỳ.<br><br>
+                                <b>Nợ:</b> Kết chuyển CP NVLTT hợp lý từ TK 621.<br>
+                                <b>Nợ:</b> Kết chuyển CP NCTT hợp lý từ TK 622.<br>
+                                <b>Nợ:</b> Kết chuyển CP SXC hợp lý từ TK 627.
+                            </div>
+                            <div class="t-credit">
+                                <b>Có:</b> Giá trị phế liệu thu hồi, bồi thường giảm CP.<br><i>(Nợ TK 152, 138)</i><br><br>
+                                <b>Có:</b> Tổng Giá Thành (Z) thực tế thành phẩm hoàn thành nhập kho.<br><i>(Nợ TK 155)</i> hoặc giao thẳng khách hàng <i>(Nợ TK 632)</i>.<br><br>
+                                <b>SDCK:</b> Trị giá SPDD cuối kỳ (D<sub>ck</sub>).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: VÍ DỤ MINH HOẠ -->
+        <div id="tab-examples" class="tab-content">
+            <div class="card">
+                <h2>💡 Ví Dụ Minh Hoạ Tổng Hợp (Quy Trình Giản Đơn)</h2>
+                <p><b>Thông tin tại một doanh nghiệp sản xuất sản phẩm A trong tháng 08/2026:</b></p>
+                <ul style="margin: 10px 0 15px 20px;">
+                    <li>Dở dang đầu kỳ (D<sub>đk</sub>): 12.000.000 đ (trong đó CP NVLTT: 10.000.000 đ, CP NCTT: 1.200.000 đ, CP SXC: 800.000 đ).</li>
+                    <li>Chi phí phát sinh trong tháng:
+                        <br>- CP NVLTT (TK 621): 80.000.000 đ
+                        <br>- CP NCTT (TK 622): 20.000.000 đ
+                        <br>- CP SXC (TK 627): 15.000.000 đ
+                    </li>
+                    <li>Kết quả sản xuất: Complete 1.000 sản phẩm A nhập kho, còn dở dang 200 sản phẩm A với mức độ hoàn thành 50%. NVL trực tiếp xuất dùng 1 lần từ đầu quy trình.</li>
+                </ul>
+
+                <div class="card yellow-highlight">
+                    <h3>🔍 Hướng Dẫn Giải Chi Tiết:</h3>
+                    <p><b>Bước 1: Đánh giá sản phẩm dở dang cuối kỳ (D<sub>ck</sub>) theo phương pháp Ước lượng sản lượng tương đương:</b></p>
+                    <p>- Số lượng tương đương chi phí chế biến (NCTT, SXC) = 200 SP × 50% = 100 SP.</p>
+                    <p>- D<sub>ck(NVL)</sub> = [(10.000.000 + 80.000.000) / (1.000 + 200)] × 200 = <b>15.000.000 đ</b>.</p>
+                    <p>- D<sub>ck(NCTT)</sub> = [(1.200.000 + 20000.000) / (1.000 + 100)] × 100 = <b>1.927.273 đ</b>.</p>
+                    <p>- D<sub>ck(SXC)</sub> = [(800.000 + 15.000.000) / (1.000 + 100)] × 100 = <b>1.436.364 đ</b>.</p>
+                    <p><b>⇒ Tổng D<sub>ck</sub> = 15.000.000 + 1.927.273 + 1.436.364 = 18.363.637 đ.</b></p>
+
+                    <h3 style="margin-top:15px;"><b>Bước 2: Tính Tổng Giá Thành (Z) & Giá Thành Đơn Vị:</b></h3>
+                    <p>- Tổng C<sub>ps</sub> = 80.000.000 + 20.000.000 + 15.000.000 = 115.000.000 đ.</p>
+                    <p>- Tổng Z = D<sub>đk</sub> + C<sub>ps</sub> - D<sub>ck</sub> = 12.000.000 + 115.000.000 - 18.363.637 = <b>108.636.363 đ</b>.</p>
+                    <p>- Giá thành đơn vị (z) = 108.636.363 / 1.000 SP = <b>108.636 đ/SP</b>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: BÀI TẬP CÓ LỜI GIẢI -->
+        <div id="tab-solved-exercises" class="tab-content">
+            <div class="card">
+                <h2>📝 Bài Tập Mẫu Có Lời Giải Chi Tiết</h2>
+
+                <div style="margin-bottom:20px;">
+                    <h3><b>Bài Tập 1 (Đánh giá SPDD theo Chi Phí NVLTT):</b></h3>
+                    <p>DN X sản xuất SP K. D<sub>đk</sub> = 5.000.000 đ. Chi phí phát sinh: C<sub>NVLTT</sub> = 45.000.000 đ, C<sub>NCTT</sub> = 12.000.000 đ, C<sub>SXC</sub> = 8.000.000 đ. Hoàn thành 800 SP, dở dang 200 SP. Yêu cầu: Đánh giá SPDD cuối kỳ và tính Tổng Z theo PP Chi phí NVLTT.</p>
+                    <div style="background:#e8f5e9; padding:12px; border-radius:6px; margin-top:8px;">
+                        <b>Lời Giải:</b><br>
+                        - Do đánh giá theo CP NVLTT, D<sub>ck</sub> chỉ bao gồm CP NVLTT.<br>
+                        - D<sub>ck</sub> = [(5.000.000 + 45.000.000) / (800 + 200)] × 200 = <b>10.000.000 đ</b>.<br>
+                        - Tổng C<sub>ps</sub> = 45.000.000 + 12.000.000 + 8.000.000 = 65.000.000 đ.<br>
+                        - Tổng Z = 5.000.000 + 65.000.000 - 10.000.000 = <b>60.000.000 đ</b>.<br>
+                        - Giá thành đơn vị z = 60.000.000 / 800 = <b>75.000 đ/SP</b>.
+                    </div>
+                </div>
+
+                <div>
+                    <h3><b>Bài Tập 2 (Tính giá thành theo Phương pháp Hệ số):</b></h3>
+                    <p>Một quy trình sản xuất thu được 500 SP A (hệ số 1,0) và 400 SP B (hệ số 1,25). Tổng chi phí sản xuất đã tập hợp là 90.000.000 đ (không có SPDD). Yêu cầu: Tính giá thành sản phẩm A và B.</p>
+                    <div style="background:#e8f5e9; padding:12px; border-radius:6px; margin-top:8px;">
+                        <b>Lời Giải:</b><br>
+                        - Quy đổi ra sản phẩm chuẩn:<br>
+                        &nbsp;&nbsp;+ SP A = 500 × 1.0 = 500 SP chuẩn.<br>
+                        &nbsp;&nbsp;+ SP B = 400 × 1.25 = 500 SP chuẩn.<br>
+                        &nbsp;&nbsp;+ Tổng sản lượng chuẩn = 500 + 500 = 1.000 SP chuẩn.<br>
+                        - Giá thành đơn vị sản phẩm chuẩn = 90.000.000 / 1.000 = 90.000 đ/SP chuẩn.<br>
+                        - Giá thành 1 SP A = 90.000 × 1.0 = <b>90.000 đ/SP</b>. Tổng Z<sub>A</sub> = 500 × 90.000 = <b>45.000.000 đ</b>.<br>
+                        - Giá thành 1 SP B = 90.000 × 1.25 = <b>112.500 đ/SP</b>. Tổng Z<sub>B</sub> = 400 × 112.500 = <b>45.000.000 đ</b>.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: BÀI TẬP LUYỆN TẬP -->
+        <div id="tab-practice" class="tab-content">
+            <div class="card">
+                <h2>🏋️ Bài Tập Luyện Tập Tự Giải (Có Công Cụ Kiểm Tra)</h2>
+                <p><b>Đề bài:</b> Công ty Minh Phát sản xuất sản phẩm M. Trong tháng 8/2026 có số liệu:<br>
+                - D<sub>đk</sub> = 4.000.000 đ (toàn bộ là NVLTT).<br>
+                - C<sub>ps</sub>: C<sub>NVLTT</sub> = 36.000.000 đ, C<sub>NCTT</sub> = 10.000.000 đ, C<sub>SXC</sub> = 6.000.000 đ.<br>
+                - Hoàn thành 400 SP M, DDCK 100 SP M. Đánh giá DDCK theo chi phí NVLTT.</p>
+
+                <div class="student-info-card" style="margin-top:20px;">
+                    <h3>Nhập Kết Quả Của Bạn Để Kiểm Tra:</h3>
+                    <div class="form-row" style="margin-top:10px;">
+                        <div class="form-group">
+                            <label>Trị giá DDCK (D<sub>ck</sub>):</label>
+                            <input type="number" id="practice-dck" placeholder="Nhập số tiền (đ)">
+                        </div>
+                        <div class="form-group">
+                            <label>Tổng Giá Thành (Z):</label>
+                            <input type="number" id="practice-z" placeholder="Nhập số tiền (đ)">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" style="margin-top:15px;" onclick="checkPractice()">Check Đáp Án</button>
+                    <div id="practice-result" style="margin-top:10px; font-weight:bold;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 6: KIỂM TRA (30 BÀI TẬP BẮT BUỘC) -->
+        <div id="tab-exam" class="tab-content">
+            <div class="student-info-card">
+                <h2 style="color:#d84315;">📝 THÔNG TIN SINH VIÊN NỘP BÀI KIỂM TRA</h2>
+                <div class="form-row" style="margin-top:15px;">
+                    <div class="form-group">
+                        <label>Họ và Tên Sinh Viên (*):</label>
+                        <input type="text" id="student-name" placeholder="Ví dụ: Nguyễn Văn A">
+                    </div>
+                    <div class="form-group">
+                        <label>Mã Số Sinh Viên (MSSV) (*):</label>
+                        <input type="text" id="student-id" placeholder="Ví dụ: 22100123">
+                    </div>
+                    <div class="form-group">
+                        <label>Lớp Học Phần (*):</label>
+                        <input type="text" id="student-class" placeholder="Ví dụ: Kế Toán Tài Chính 1 - ĐH01">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="border-left-color: var(--accent-red);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <h2>🎯 HỆ THỐNG 30 BÀI TẬP KIỂM TRA CHƯƠNG CHI PHÍ & GIÁ THÀNH</h2>
+                    <span id="teacher-status-badge" style="background:#ffebee; color:#c62828; padding:5px 12px; border-radius:15px; font-weight:bold; font-size:13px;">🔒 </span>
+                </div>
+                <p style="font-size:13px; color:var(--text-muted); margin-top:5px;">Sinh viên làm trực tiếp câu trả lời/lời giải vào ô bên dưới mỗi bài. Sau khi làm xong, nhấn nút <b>"KẾT XUẤT FILE PDF"</b> để xuất file nộp cho Giảng viên.</p>
+
+                <div class="btn-group" style="margin:20px 0;">
+                    <button class="btn btn-danger" onclick="exportPDF('portrait')">📄 Kết Xuất PDF Trang Dọc (A4)</button>
+                    <button class="btn btn-success" onclick="exportPDF('landscape')">📜 Kết Xuất PDF Trang Ngang (A4)</button>
+                </div>
+
+                <!-- 30 Exam Questions Container -->
+                <div id="exam-questions-list">
+                    <!-- Questions generated dynamically by JS -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Password Modal for Teacher Mode -->
+    <div class="modal-overlay" id="teacher-modal">
+        <div class="modal">
+            <h3>🔒 Xác Nhận Giảng Viên</h3>
+            <p style="font-size:13px; margin-bottom:12px; color:#555;">Nhập mật khẩu GV để xem đáp án chi tiết 30 bài kiểm tra:</p>
+            <input type="password" id="teacher-pass" placeholder="Nhập Password...">
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button class="btn btn-primary" onclick="verifyTeacherPass()">Đăng Nhập</button>
+                <button class="btn" style="background:#ccc;" onclick="closeTeacherModal()">Hủy</button>
+            </div>
+            <div id="pass-error" style="color:red; font-size:12px; margin-top:10px;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Data for 30 Exam Questions & Teacher Answers
+        const examData = [
+            { id: 1, title: "Bài 1: Phân biệt Chi phí & Giá thành", q: "Doanh nghiệp phát sinh chi phí điện ở phân xưởng trong kỳ là 20.000.000đ. Cuối kỳ có 100% sản phẩm hoàn thành nhập kho. Cho biết Chi phí sản xuất và Giá thành sản phẩm trong trường hợp này khác nhau như thế nào về mặt bản chất?", a: "ĐÁP ÁN GV: Chi phí sản xuất là 20trđ (phát sinh theo kỳ kế toán tại phân xưởng). Do 100% SP hoàn thành, toàn bộ CP này kết chuyển tạo nên Tổng Giá thành SP = 20trđ (gắn liền với thực thể sản phẩm hoàn thành nhập kho)." },
+            { id: 2, title: "Bài 2: Tính Z trực tiếp giản đơn", q: "DN A có Dđk = 5.000.000đ, Cps trong kỳ = 45.000.000đ, Dck = 6.000.000đ. Hoàn thành 1.000 SP A. Tính Tổng giá thành Z và Giá thành đơn vị z.", a: "ĐÁP ÁN GV: Tổng Z = 5.000.000 + 45.000.000 - 6.000.000 = 44.000.000đ. z = 44.000.000 / 1.000 = 44.000đ/SP." },
+            { id: 3, title: "Bài 3: Đánh giá SPDD theo Chi phí NVLTT", q: "Dđk = 2.000.000đ. Cps = 20.000.000đ (gồm C_NVLTT: 14.000.000đ, C_NCTT: 4.000.000đ, C_SXC: 2.000.000đ). Qtp = 1.200 SP, Qd = 400 SP. Tính Dck theo C_NVLTT.", a: "ĐÁP ÁN GV: Dck = [(2.000.000 + 14.000.000) / (1.200 + 400)] * 400 = 4.000.000đ." },
+            { id: 4, title: "Bài 4: Đánh giá SPDD theo C_NVL chính", q: "Sử dụng dữ liệu Bài 3, biết trong 14tr C_NVLTT có 10tr là C_NVL chính. Dđk toàn bộ là NVL chính. Tính Dck theo C_NVL chính.", a: "ĐÁP ÁN GV: Dck = [(2.000.000 + 10.000.000) / (1.200 + 400)] * 400 = 3.000.000đ." },
+            { id: 5, title: "Bài 5: Đánh giá SPDD theo Sản lượng tương đương", q: "Dđk = 2.000.000 (NVLTT: 1tr, NCTT: 400k, SXC: 600k). Cps = 20.000.000 (NVLTT: 14tr, NCTT: 4tr, SXC: 2tr). Qtp = 1.200, Qd = 400 (hoàn thành 40%). NVL bỏ 1 lần từ đầu. Tính Dck.", a: "ĐÁP ÁN GV: Qd' = 400 * 40% = 160 SP. Dck_NVL = (1tr+14tr)/(1200+400) * 400 = 3.750.000đ. Dck_NCTT = (400k+4tr)/(1200+160) * 160 = 517.647đ. Dck_SXC = (600k+2tr)/(1200+160) * 160 = 305.882đ. Tổng Dck = 4.573.529đ." },
+            { id: 6, title: "Bài 6: Đánh giá SPDD theo Mức độ hoàn thành 50%", q: "Dđk = 500k (NVL: 200k, NCTT: 120k, SXC: 180k). Cps = 8tr (NVL: 3tr, NCTT: 2.2tr, SXC: 2.8tr). Qtp = 800, Qd = 200. Mặc định % hoàn thành = 50%. Tính Dck.", a: "ĐÁP ÁN GV: Qd' = 200 * 50% = 100 SP. Dck_NVL = (200k+3tr)/(800+200)*200 = 640.000đ. Dck_NCTT = (120k+2.2tr)/(800+100)*100 = 257.778đ. Dck_SXC = (180k+2.8tr)/(800+100)*100 = 331.111đ. Tổng Dck = 1.228.889đ." },
+            { id: 7, title: "Bài 7: Định khoản NVLTT (TK 621)", q: "Xuất kho NVL chính 50.000.000đ dùng chế tạo SP A. Mua ngoài vật liệu phụ 5.000.000đ (chưa VAT 10%) đưa ngay vào sản xuất. Lập bút toán hạch toán.", a: "ĐÁP ÁN GV: Nợ TK 621: 55.000.000đ / Có TK 152: 50.000.000đ / Có TK 331 (111): 5.500.000đ (trong đó VAT 500k đưa vào TK 1331)." },
+            { id: 8, title: "Bài 8: Định khoản Nhân công trực tiếp (TK 622)", q: "Tính lương công nhân trực tiếp sản xuất: 30.000.000đ. Trích các khoản BHXH, BHYT, KPCĐ, BHTN theo tỷ lệ DN chịu (23.5%). Định khoản nghiệp vụ.", a: "ĐÁP ÁN GV: Nợ TK 622: 30tr * (1 + 23.5%) = 37.050.000đ / Có TK 334: 30.000.000đ / Có TK 338: 7.050.000đ." },
+            { id: 9, title: "Bài 9: Phân bổ Chi phí sản xuất chung (TK 627)", q: "CPSXC tập hợp được 15.000.000đ. Phân bổ cho SP A và B theo tỷ lệ Lương công nhân trực tiếp (Lương A = 20tr, Lương B = 10tr). Tính CPSXC phân bổ cho từng SP.", a: "ĐÁP ÁN GV: Tỷ lệ phân bổ = 15tr / (20tr + 10tr) = 0.5. CPSXC cho A = 20tr * 0.5 = 10.000.000đ. CPSXC cho B = 10tr * 0.5 = 5.000.000đ." },
+            { id: 10, title: "Bài 10: Trừ giá trị Sản phẩm phụ", q: "Dđk = 0, Cps = 50.000.000đ. Hoàn thành 1.000 SP chính và thu hồi sản phẩm phụ nhập kho trị giá ước tính 2.000.000đ. Dck = 3.000.000đ. Tính Tổng Z SP chính.", a: "ĐÁP ÁN GV: Tổng Z SP chính = Dđk + Cps - Dck - Trị giá SP phụ = 0 + 50tr - 3tr - 2tr = 45.000.000đ." },
+            { id: 11, title: "Bài 11: Tính giá thành theo Phương pháp Hệ số (2 SP)", q: "CPSX tập hợp = 60.000.000đ. Hoàn thành 600 SP X (hệ số 1,0) và 400 SP Y (hệ số 1,5). Không có SPDD. Tính giá thành từng loại SP.", a: "ĐÁP ÁN GV: SP chuẩn = 600*1.0 + 400*1.5 = 1.200 SP chuẩn. z_chuẩn = 60tr / 1.200 = 50.000đ. z_X = 50.000đ/SP (Tổng ZX = 30tr). z_Y = 75.000đ/SP (Tổng ZY = 30tr)." },
+            { id: 12, title: "Bài 12: PP Hệ số có dở dang", q: "Cps = 70tr. Dđk = 10tr. Dck = 8tr. Thu được 500 SP A (hệ số 1) và 200 SP B (hệ số 1.25). Tính tổng giá thành SP A và SP B.", a: "ĐÁP ÁN GV: Tổng Z chung = 10tr + 70tr - 8tr = 72tr. Q_chuẩn = 500*1 + 200*1.25 = 750 SP. z_chuẩn = 72tr/750 = 96.000đ. Z_A = 500 * 96k = 48.000.000đ. Z_B = 250 * 96k = 24.000.000đ." },
+            { id: 13, title: "Bài 13: Phương pháp Tỷ lệ", q: "Tổng Z thực tế nhóm SP = 100.000.000đ. Tổng Z kế hoạch = 80.000.000đ. Định mức Z kế hoạch SP K1 = 200.000đ/SP (sản xuất 100 SP). Tính Z thực tế SP K1.", a: "ĐÁP ÁN GV: Tỷ lệ = 100tr / 80tr = 1.25. Giá thành thực tế 1 SP K1 = 200.000 * 1.25 = 250.000đ/SP. Tổng Z_K1 = 250.000 * 100 = 25.000.000đ." },
+            { id: 14, title: "Bài 14: Bút toán kết chuyển tính giá thành (TK 154)", q: "Cuối kỳ kết chuyển: 621 = 40tr, 622 = 15tr, 627 = 10tr. Nhập kho 100% thành phẩm. Lập các bút toán kết chuyển.", a: "ĐÁP ÁN GV: (1) Nợ TK 154: 65tr / Có TK 621: 40tr, Có TK 622: 15tr, Có TK 627: 10tr. (2) Nợ TK 155: 65tr / Có TK 154: 65tr." },
+            { id: 15, title: "Bài 15: Xử lý Chi phí NVL vượt định mức", q: "Tổng CP NVL xuất kho là 50tr, trong đó vượt định mức bình thường là 5tr. Lập bút toán kết chuyển cuối kỳ.", a: "ĐÁP ÁN GV: Nợ TK 632: 5.000.000đ (Phần vượt định mức) / Nợ TK 154: 45.000.000đ (Phần hợp lý) / Có TK 621: 50.000.000đ." },
+            { id: 16, title: "Bài 16: Phế liệu thu hồi giảm giá thành", q: "Trong quá trình sản xuất thu hồi phế liệu nhập kho trị giá 1.500.000đ. Định khoản nghiệp vụ này.", a: "ĐÁP ÁN GV: Nợ TK 152 (Phế liệu): 1.500.000đ / Có TK 154: 1.500.000đ (Ghi giảm chi phí SXKD dở dang)." },
+            { id: 17, title: "Bài 17: Quy trình liên tục - Kết chuyển song song (3 GĐ)", q: "3 Giai đoạn liên tục. Cps_GĐ1 = 40tr, Cps_GĐ2 = 10tr, Cps_GĐ3 = 5tr. Không có SPDD ở cả 3 GĐ. Hoàn thành 100 TP. Tính Z thành phẩm nhập kho.", a: "ĐÁP ÁN GV: Do không có Dđk và Dck, Tổng Z = Cps1 + Cps2 + Cps3 = 40tr + 10tr + 5tr = 55.000.000đ. z = 550.000đ/SP." },
+            { id: 18, title: "Bài 18: Quy trình liên tục - Kết chuyển tuần tự", q: "GĐ 1 sản xuất BTP1 có Z = 30tr (100 BTP). Chuyển 100 BTP1 sang GĐ 2 chế biến tiếp, Cps_GĐ2 = 10tr. Hoàn thành 100 TP. Tính Z bán thành phẩm 1 và Z thành phẩm.", a: "ĐÁP ÁN GV: Giá thành BTP1 = 30.000.000đ (300k/BTP). Giá thành TP hoàn chỉnh = Z_BTP1 + Cps_GĐ2 = 30tr + 10tr = 40.000.000đ (400k/TP)." },
+            { id: 19, title: "Bài 19: CP SXC cố định không phân bổ", q: "CPSXC cố định là 20trđ. Công suất thực tế đạt 80% công suất bình thường. Xác định phần CPSXC tính vào giá thành (TK 154) và phần đưa vào giá vốn (TK 632).", a: "ĐÁP ÁN GV: CPSXC tính vào giá thành (TK 154) = 20tr * 80% = 16.000.000đ. CPSXC không phân bổ tính vào giá vốn (TK 632) = 20tr - 16tr = 4.000.000đ." },
+            { id: 20, title: "Bài 20: Đánh giá SPDD theo Chi phí Định mức", q: "Định mức CP cho 1 SPDD: NVLTT = 50.000đ, NCTT = 10.000đ, SXC = 5.000đ. Cuối kỳ dở dang 150 SP. Tính giá trị Dck.", a: "ĐÁP ÁN GV: Dck = 150 SP * (50.000 + 10.000 + 5.000) = 150 * 65.000 = 9.750.000đ." },
+            { id: 21, title: "Bài 21: Trích trước tiền lương nghỉ phép công nhân", q: "Doanh nghiệp trích trước tiền lương nghỉ phép của công nhân trực tiếp sản xuất 2.000.000đ vào chi phí. Định khoản nghiệp vụ.", a: "ĐÁP ÁN GV: Nợ TK 622: 2.000.000đ / Có TK 335 (Chi phí trích trước): 2.000.000đ." },
+            { id: 22, title: "Bài 22: Chi trả lương nghỉ phép từ quỹ dự phòng", q: "Thực tế công nhân nghỉ phép trong tháng, tiền lương nghỉ phép phải trả là 1.800.000đ. Định khoản nghiệp vụ.", a: "ĐÁP ÁN GV: Nợ TK 335: 1.800.000đ / Có TK 334: 1.800.000đ (Tuyệt đối không ghi vào TK 622 để tránh tính trùng)." },
+            { id: 23, title: "Bài 23: Phân bổ Chi phí CCDC (TK 242)", q: "Xuất dùng công cụ dụng cụ loại phân bổ 2 lần cho phân xưởng sản xuất, trị giá 6.000.000đ. Định khoản khi xuất dùng và phân bổ kỳ đầu.", a: "ĐÁP ÁN GV: (1) Khi xuất dùng: Nợ TK 242: 6tr / Có TK 153: 6tr. (2) Phân bổ kỳ đầu (50%): Nợ TK 627: 3tr / Có TK 242: 3tr." },
+            { id: 24, title: "Bài 24: Khấu hao TSCĐ phân xưởng", q: "Trích khấu hao máy móc thiết bị sản xuất tại phân xưởng 12.000.000đ. Định khoản.", a: "ĐÁP ÁN GV: Nợ TK 627 (6274): 12.000.000đ / Có TK 214: 12.000.000đ." },
+            { id: 25, title: "Bài 25: Sản phẩm hỏng không sửa chữa được", q: "Trong quá trình SX phát sinh SP hỏng không sửa được, chi phí đã tập hợp là 3.000.000đ. Người làm hỏng bồi thường 1.000.000đ, phần còn lại tính vào chi phí khác. Định khoản.", a: "ĐÁP ÁN GV: Nợ TK 1388 (Bồi thường): 1.000.000đ / Nợ TK 632 (hoặc 811): 2.000.000đ / Có TK 154: 3.000.000đ." },
+            { id: 26, title: "Bài 26: Lập Thẻ tính giá thành SP (Tóm tắt)", q: "Trình bày các khoản mục chi phí bắt buộc phải hiển thị trên Thẻ Tính Giá Thành Sản Phẩm.", a: "ĐÁP ÁN GV: Các khoản mục gồm: 1. Chi phí nguyên vật liệu trực tiếp; 2. Chi phí nhân công trực tiếp; 3. Chi phí sản xuất chung. Tổng cộng = Chi phí NVLTT + CP NCTT + CP SXC." },
+            { id: 27, title: "Bài 27: Tính Z sản phẩm gửi bán thẳng không qua kho", q: "Sản xuất hoàn thành 200 SP A, giao thẳng cho khách hàng H (gửi bán), Tổng Z = 30.000.000đ. Định khoản bút toán giao SP.", a: "ĐÁP ÁN GV: Nợ TK 157 (Hàng gửi bán): 30.000.000đ / Có TK 154: 30.000.000đ." },
+            { id: 28, title: "Bài 28: Tính Z sản phẩm bán trực tiếp không qua kho", q: "Sản xuất hoàn thành 100 SP B, giao trực tiếp cho khách hàng tại phân xưởng (đã xác định tiêu thụ), Z = 15.000.000đ. Định khoản.", a: "ĐÁP ÁN GV: Nợ TK 632 (Giá vốn hàng bán): 15.000.000đ / Có TK 154: 15.000.000đ." },
+            { id: 29, title: "Bài 29: Bài tập tổng hợp KKTX (Đầy đủ bút toán)", q: "Tóm tắt: Xuất NVL 100tr, Lương CNSX 30tr, Trích BH theo lương 7.05tr, Khấu hao PX 10tr. Cuối kỳ không có SPDD, hoàn thành 1.000 SP nhập kho. Định khoản toàn bộ.", a: "ĐÁP ÁN GV: (1) Nợ 621: 100tr/Có 152: 100tr. (2) Nợ 622: 37.05tr/Có 334: 30tr, Có 338: 7.05tr. (3) Nợ 627: 10tr/Có 214: 10tr. (4) Kết chuyển: Nợ 154: 147.05tr/Có 621, 622, 627. (5) Nhập kho: Nợ 155: 147.05tr/Có 154: 147.05tr." },
+            { id: 30, title: "Bài 30: Đánh giá SPDD theo Phương pháp 50% & Tính Z", q: "Dđk = 4tr (NVL 3tr, CB 1tr). Cps = 40tr (NVL 30tr, CB 10tr). Qtp = 900 SP, Qd = 200 SP (% hoàn thành 50%). Tính Dck và Tổng Z.", a: "ĐÁP ÁN GV: Qd' = 200*50% = 100. Dck_NVL = (3tr+30tr)/(900+200)*200 = 6.000.000đ. Dck_CB = (1tr+10tr)/(900+100)*100 = 1.100.000đ. Tổng Dck = 7.100.000đ. Tổng Z = 4tr + 40tr - 7.1tr = 36.900.000đ." }
+        ];
+
+        // Render Exam Questions
+        function renderExamQuestions() {
+            const container = document.getElementById('exam-questions-list');
+            container.innerHTML = '';
+            examData.forEach((item) => {
+                const div = document.createElement('div');
+                div.className = 'exam-item';
+                div.id = `exam-card-${item.id}`;
+                div.innerHTML = `
+                    <div class="exam-title">${item.title}</div>
+                    <p style="font-size:14px; color:#333;"><b>Đề bài:</b> ${item.q}</p>
+                    <textarea class="exam-input" placeholder="Sinh viên điền bài làm / câu trả lời chi tiết vào đây..." oninput="markAnswered(${item.id})"></textarea>
+                    <div class="teacher-answer">${item.a}</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function markAnswered(id) {
+            const card = document.getElementById(`exam-card-${id}`);
+            const input = card.querySelector('.exam-input');
+            if (input.value.trim() !== '') {
+                card.classList.add('answered');
+            } else {
+                card.classList.remove('answered');
+            }
+        }
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            event.currentTarget.classList.add('active');
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+        }
+
+        // Teacher Password Modal Logic
+        function openTeacherModal() {
+            document.getElementById('teacher-modal').classList.add('active');
+            document.getElementById('pass-error').innerText = '';
+            document.getElementById('teacher-pass').value = '';
+        }
+
+        function closeTeacherModal() {
+            document.getElementById('teacher-modal').classList.remove('active');
+        }
+
+        function verifyTeacherPass() {
+            const pass = document.getElementById('teacher-pass').value;
+            if (pass === 'CDCT@1976') {
+                document.body.classList.add('teacher-mode');
+                document.getElementById('teacher-status-badge').innerText = '🔓 Chế độ: GIẢNG VIÊN (Đã hiển thị 30 Đáp án)';
+                document.getElementById('teacher-status-badge').style.background = '#e8f5e9';
+                document.getElementById('teacher-status-badge').style.color = '#2e7d32';
+                closeTeacherModal();
+                alert('Xác thực thành công! Đáp án của 30 bài kiểm tra đã hiển thị dưới khung màu đỏ.');
+            } else {
+                document.getElementById('pass-error').innerText = 'Mật khẩu không đúng! Vui lòng thử lại.';
+            }
+        }
+
+        // Practice Check Logic
+        function checkPractice() {
+            const dck = parseFloat(document.getElementById('practice-dck').value);
+            const z = parseFloat(document.getElementById('practice-z').value);
+            const res = document.getElementById('practice-result');
+
+            if (dck === 8000000 && z === 48000000) {
+                res.innerHTML = '<span style="color:#2e7d32;">🎉 CHÍNH XÁC! Dck = 8.000.000đ, Tổng Z = 48.000.000đ. Xuất sắc!</span>';
+            } else {
+                res.innerHTML = '<span style="color:#c62828;">❌ Chưa chính xác. Hướng dẫn: Dck = (4tr + 36tr)/(400 + 100) * 100 = 8tr. Tổng Z = 4tr + 52tr - 8tr = 48tr.</span>';
+            }
+        }
+
+        // PDF Export Logic using html2pdf
+        function exportPDF(orientation) {
+            const name = document.getElementById('student-name').value.trim();
+            const id = document.getElementById('student-id').value.trim();
+            const cls = document.getElementById('student-class').value.trim();
+
+            if (!name || !id) {
+                alert('Vui lòng nhập đầy đủ Họ và Tên và Mã số sinh viên trước khi xuất PDF!');
+                return;
+            }
+
+            // Ensure we are on the exam tab
+            switchTab('exam');
+
+            const element = document.getElementById('tab-exam');
+            const opt = {
+                margin:       10,
+                filename:     `Bai_Kiem_Tra_Ke_Toan_${id}_${name.replace(/\s+/g, '_')}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: orientation }
+            };
+
+            html2pdf().set(opt).from(element).save();
+        }
+
+        // Initialize Page
+        window.onload = function() {
+            renderExamQuestions();
+        };
+    </script>
+</body>
+</html>
